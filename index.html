@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DJ Events | Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🎧 DJ EVENTS</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="bookings.php">All Bookings</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Upcoming Events</h2>
+  <p>Find the best DJ nights near you and book your spot</p>
+</section>
+
+<div class="filters">
+  <button class="active" onclick="filterGenre('all', this)">All</button>
+  <button onclick="filterGenre('afrobeats', this)">Afrobeats</button>
+  <button onclick="filterGenre('hiphop', this)">Hip Hop</button>
+  <button onclick="filterGenre('house', this)">House</button>
+  <button onclick="filterGenre('reggae', this)">Reggae</button>
+</div>
+
+<div class="events-grid">
+
+  <div class="card" data-genre="afrobeats">
+    <div class="card-img">🎵</div>
+    <div class="card-body">
+      <span class="genre-tag">Afrobeats</span>
+      <h3>DJ Afro Night</h3>
+      <p>📅 April 20, 2026</p>
+      <p>📍 Carnivore Grounds, Nairobi</p>
+      <p>🎤 DJ Maphorisa</p>
+      <a href="event.php?id=1">Book Now</a>
+    </div>
+  </div>
+
+  <div class="card" data-genre="hiphop">
+    <div class="card-img">🎤</div>
+    <div class="card-body">
+      <span class="genre-tag">Hip Hop</span>
+      <h3>Trap City Nairobi</h3>
+      <p>📅 May 2, 2026</p>
+      <p>📍 KICC Rooftop, Nairobi</p>
+      <p>🎤 DJ Shinski</p>
+      <a href="event.php?id=2">Book Now</a>
+    </div>
+  </div>
+
+  <div class="card" data-genre="house">
+    <div class="card-img">🏠</div>
+    <div class="card-body">
+      <span class="genre-tag">House</span>
+      <h3>Sundowner Sessions</h3>
+      <p>📅 May 10, 2026</p>
+      <p>📍 Alchemist Bar, Nairobi</p>
+      <p>🎤 DJ Kent</p>
+      <a href="event.php?id=3">Book Now</a>
+    </div>
+  </div>
+
+  <div class="card" data-genre="reggae">
+    <div class="card-img">🌿</div>
+    <div class="card-body">
+      <span class="genre-tag">Reggae</span>
+      <h3>Reggae Sundowner</h3>
+      <p>📅 May 18, 2026</p>
+      <p>📍 Uhuru Gardens, Nairobi</p>
+      <p>🎤 DJ Kym Nickdee</p>
+      <a href="event.php?id=4">Book Now</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>© 2026 DJ Events App — Built by Lloyd Awuor</footer>
+<script src="script.js"></script>
+</body>
+</html>
