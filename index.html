@@ -11,17 +11,20 @@
 <header>
   <h1>🎧 DJ EVENTS</h1>
   <nav>
-    <a href="index.html">Home</a>
-    <a href="bookings.php">All Bookings</a>
+    <!-- Nav buttons removed as requested -->
   </nav>
 </header>
 
 <section class="hero">
-  <h2>Upcoming Events</h2>
-  <p>Find the best DJ nights near you and book your spot</p>
+  <div class="hero-content">
+    <span class="eyebrow">🎧 Live in Nairobi</span>
+    <h2>Feel the<br>Beat Live</h2>
+    <p>Discover the best DJ nights across Nairobi — Afrobeats, House, Hip Hop, Reggae. Book your spot in seconds.</p>
+    <a href="#events">Explore Events</a>
+  </div>
 </section>
 
-<div class="filters">
+<div class="filters" id="events">
   <button class="active" onclick="filterGenre('all', this)">All</button>
   <button onclick="filterGenre('afrobeats', this)">Afrobeats</button>
   <button onclick="filterGenre('hiphop', this)">Hip Hop</button>
@@ -32,53 +35,95 @@
 <div class="events-grid">
 
   <div class="card" data-genre="afrobeats">
-    <div class="card-img">🎵</div>
+    <div class="card-img">
+      <!-- Fixed image paths -->
+      <img src="images/aditya-chinchure-ZhQCZjr9fHo-unsplash.jpg" alt="Afrobeats Event">
+    </div>
     <div class="card-body">
       <span class="genre-tag">Afrobeats</span>
       <h3>DJ Afro Night</h3>
       <p>📅 April 20, 2026</p>
       <p>📍 Carnivore Grounds, Nairobi</p>
       <p>🎤 DJ Maphorisa</p>
-      <a href="event.php?id=1">Book Now</a>
+      <!-- Changed to open modal instead of redirecting -->
+      <button class="book-btn-modal" onclick="openBookingModal('1', 'DJ Afro Night')">Book Now</button>
     </div>
   </div>
 
   <div class="card" data-genre="hiphop">
-    <div class="card-img">🎤</div>
+    <div class="card-img">
+      <img src="images/noiseporn-JNuKyKXLh8U-unsplash.jpg" alt="Hip Hop Event">
+    </div>
     <div class="card-body">
       <span class="genre-tag">Hip Hop</span>
       <h3>Trap City Nairobi</h3>
       <p>📅 May 2, 2026</p>
       <p>📍 KICC Rooftop, Nairobi</p>
       <p>🎤 DJ Shinski</p>
-      <a href="event.php?id=2">Book Now</a>
+      <button class="book-btn-modal" onclick="openBookingModal('2', 'Trap City Nairobi')">Book Now</button>
     </div>
   </div>
 
   <div class="card" data-genre="house">
-    <div class="card-img">🏠</div>
+    <div class="card-img">
+      <img src="images/pablo-heimplatz-ZODcBkEohk8-unsplash.jpg" alt="House Event">
+    </div>
     <div class="card-body">
       <span class="genre-tag">House</span>
       <h3>Sundowner Sessions</h3>
       <p>📅 May 10, 2026</p>
       <p>📍 Alchemist Bar, Nairobi</p>
       <p>🎤 DJ Kent</p>
-      <a href="event.php?id=3">Book Now</a>
+      <button class="book-btn-modal" onclick="openBookingModal('3', 'Sundowner Sessions')">Book Now</button>
     </div>
   </div>
 
   <div class="card" data-genre="reggae">
-    <div class="card-img">🌿</div>
+    <div class="card-img">
+      <img src="images/rachel-coyne-U7HLzMO4SIY-unsplash.jpg" alt="Reggae Event">
+    </div>
     <div class="card-body">
       <span class="genre-tag">Reggae</span>
       <h3>Reggae Sundowner</h3>
       <p>📅 May 18, 2026</p>
       <p>📍 Uhuru Gardens, Nairobi</p>
       <p>🎤 DJ Kym Nickdee</p>
-      <a href="event.php?id=4">Book Now</a>
+      <button class="book-btn-modal" onclick="openBookingModal('4', 'Reggae Sundowner')">Book Now</button>
     </div>
   </div>
 
+</div>
+
+<!-- THE POPUP MODAL -->
+<div id="bookingModal" class="modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; z-index: 1000;">
+    <div class="modal-content" style="background: var(--bg3); padding: 30px; border-radius: 16px; width: 90%; max-width: 450px; border: 1px solid var(--border);">
+        <span class="close" onclick="closeBookingModal()" style="float: right; font-size: 28px; cursor: pointer; color: var(--muted);">&times;</span>
+        <h2 id="modalEventTitle" style="color: var(--text); margin-bottom: 20px;">Book Event</h2>
+        
+        <form action="book.php" method="POST" onsubmit="return validateModalBooking()">
+            <input type="hidden" id="modalEventId" name="event_id">
+            <input type="hidden" id="modalEventName" name="event_name">
+            
+            <label>Full Name</label>
+            <input type="text" id="modalName" name="name" placeholder="e.g. Lloyd Awuor" required>
+            
+            <label>Email Address</label>
+            <input type="email" id="modalEmail" name="email" placeholder="e.g. lloyd@email.com" required>
+            
+            <label>Number of Tickets</label>
+            <select name="tickets">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4+</option>
+            </select>
+            
+            <label>Message (optional notes)</label>
+            <textarea id="modalMessage" name="message" rows="3" placeholder="Any special requests..."></textarea>
+            
+            <button type="submit" id="modalSubmitBtn" style="margin-top: 10px;">Confirm Booking</button>
+        </form>
+    </div>
 </div>
 
 <footer>© 2026 DJ Events App — Built by Lloyd Awuor</footer>
